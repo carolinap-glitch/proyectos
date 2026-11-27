@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Galería de perros</title>
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="p-4 max-w-screen-xl mx-auto">
+
+  <h1 class="text-2xl font-bold mb-4">Galería de perros</h1>
+
+  <div class="mb-4">
+    <label for="filtro-raza" class="mr-2">Raza</label>
+    <select id="filtro-raza" class="border p-1">
+      <option value="">Todas las razas</option>
+    </select>
+  </div>
+
+  <div id="mensaje"></div>
+
+  <p id="contador" class="my-2"></p>
+
+  <div id="galeria" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+  <button id="btn-mas" type="button"
+          class="border px-3 py-1 mt-4 disabled:opacity-50 disabled:cursor-not-allowed">
+    Traer 5 imágenes
+  </button>
+
+  <script src="script.js" defer></script>
+
+</body>
+</html>

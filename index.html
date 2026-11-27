@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis proyectos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --fondo: #e9edf5;
+      --tinta: #151b33;
+      --tinta-suave: #4a5272;
+      --tarjeta: #ffffff;
+      --linea: #cfd6e6;
+      --foco: #2f4bdb;
+      --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+      --texto: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--fondo);
+      color: var(--tinta);
+      font-family: var(--texto);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .contenedor {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+
+    header { margin-bottom: 48px; max-width: 620px; }
+
+    h1 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(2.6rem, 7vw, 4.6rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    header p {
+      margin-top: 16px;
+      font-size: 1.1rem;
+      color: var(--tinta-suave);
+    }
+
+    .rejilla {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .tarjeta {
+      grid-column: span 4;
+      display: flex;
+      flex-direction: column;
+      background: var(--tarjeta);
+      border-radius: 18px;
+      overflow: hidden;
+      color: inherit;
+      text-decoration: none;
+      border: 1px solid var(--linea);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .tarjeta.ancha { grid-column: span 6; }
+
+    .tarjeta:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px -12px rgba(21, 27, 51, .35);
+    }
+
+    .tarjeta:focus-visible {
+      outline: 3px solid var(--foco);
+      outline-offset: 3px;
+    }
+
+    .arte {
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--color);
+    }
+
+    .ancha .arte { height: 260px; }
+
+    .arte img { height: 100%; width: 100%; }
+    .arte img.foto { object-fit: cover; }
+    .arte img.producto { object-fit: contain; padding: 18px; }
+
+    .cuerpo {
+      padding: 20px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    h2 {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 1.4rem;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    .cuerpo p { color: var(--tinta-suave); font-size: .98rem; }
+
+    .pie {
+      margin-top: auto;
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .9rem;
+      color: var(--tinta-suave);
+    }
+
+    .abrir {
+      font-weight: 600;
+      color: var(--tinta);
+      border-bottom: 2px solid var(--color);
+      padding-bottom: 1px;
+    }
+
+    @media (max-width: 860px) {
+      .tarjeta, .tarjeta.ancha { grid-column: span 6; }
+    }
+
+    @media (max-width: 560px) {
+      .contenedor { padding: 40px 16px 56px; }
+      .tarjeta, .tarjeta.ancha { grid-column: span 12; }
+      .arte, .ancha .arte { height: 200px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tarjeta { transition: none; }
+      .tarjeta:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <header>
+      <h1>Mis proyectos</h1>
+      <p>Elige uno para abrirlo. Cada proyecto se abre en la misma pestaña y puedes volver con el botón de atrás del navegador.</p>
+    </header>
+
+    <main class="rejilla">
+
+      <a class="tarjeta" style="--color:#8ccada" href="portafolio/actividad1/index%20(1).html">
+       
+        <div class="cuerpo">
+          <h2>Portafolio: actividad 1</h2>
+          <p>Página personal con tarjetas sobre deporte y otros gustos.</p>
+          <div class="pie"><span>HTML y CSS</span><span class="abrir">Abrir</span></div>
+        </div>
+      </a>
+
+      <a class="tarjeta" style="--color:#c084fc" href="portafolio/actividad2/index%20(1).html">
+       
+        <div class="cuerpo">
+          <h2>Portafolio: actividad 2</h2>
+          <p>Tarjetas de productos con precio en COP y efecto al pasar el cursor.</p>
+          <div class="pie"><span>Tailwind CSS</span><span class="abrir">Abrir</span></div>
+        </div>
+      </a>
+
+      <a class="tarjeta" style="--color:#7f1d1d" href="catalogo/index.html">
+        
+        <div class="cuerpo">
+          <h2>Catálogo</h2>
+          <p>Cuatro productos en colores distintos: reloj, camisa, iPhone y zapatos.</p>
+          <div class="pie"><span>Tailwind CSS</span><span class="abrir">Abrir</span></div>
+        </div>
+      </a>
+
+      <a class="tarjeta ancha" style="--color:#d9c9a8" href="galeria-perros/index.html">
+        
+        <div class="cuerpo">
+          <h2>Galería de perros</h2>
+          <p>Trae imágenes de perros desde internet y fíltralas por raza. Necesita conexión.</p>
+          <div class="pie"><span>JavaScript y Tailwind CSS</span><span class="abrir">Abrir</span></div>
+        </div>
+      </a>
+
+      <a class="tarjeta ancha" style="--color:#1e3a8a" href="tailwind/index.html">
+        
+        <div class="cuerpo">
+          <h2>Taller de Tailwind CSS</h2>
+          <p>Once categorías de tarjetas: texto, grid, flexbox, animaciones, scroll y más.</p>
+          <div class="pie"><span>Tailwind CSS</span><span class="abrir">Abrir</span></div>
+        </div>
+      </a>
+
+    </main>
+  </div>
+</body>
+</html>
